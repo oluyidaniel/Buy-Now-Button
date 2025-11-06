@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kapatech Demo — Mini E-commerce Checkout</title>
+
+  <!-- Stripe.js (for Stripe Checkout) -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Kapatech</div>
+    <div class="tag">Day 3 — What Happens When You Click “Buy Now”</div>
+  </header>
+
+  <main class="container">
+    <h1>Mini E-commerce Checkout (Simulation)</h1>
+    <p class="subtitle">Educational & storytelling demo — choose Stripe or Paystack</p>
+
+    <div class="layout">
+      <section class="products">
+        <h2>Products</h2>
+        <div id="product-list" class="list"></div>
+      </section>
+
+      <aside class="cart">
+        <h2>Your Cart</h2>
+        <div id="cart-list" class="list"></div>
+        <div id="cart-summary" class="summary"></div>
+
+        <div class="payment-methods">
+          <label><input type="radio" name="pay" value="stripe" checked /> Pay with Stripe</label>
+          <label><input type="radio" name="pay" value="paystack" /> Pay with Paystack</label>
+        </div>
+
+        <button id="checkout-btn" class="cta">Checkout</button>
+      </aside>
+    </div>
+
+    <dialog id="checkout-modal" class="modal">
+      <form id="checkout-form" method="dialog">
+        <h3>Checkout</h3>
+
+        <label>Full name<br/><input name="name" required /></label>
+        <label>Email<br/><input name="email" type="email" required /></label>
+        <label>Recipient user id (simulate money receiver)<br/><input name="recipient" required /></label>
+        <label>Address<br/><input name="address" /></label>
+
+        <div class="actions">
+          <button type="submit" class="cta">Pay</button>
+          <button type="button" id="cancel-checkout">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <footer class="site-footer">
+    <small>Kapatech Demo · Educational use only · No real payments processed (unless you configure keys)</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Payment Success</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" style="text-align:center;padding-top:80px">
+    <div class="card" style="background:#0b1220;padding:28px;border-radius:12px;display:inline-block">
+      <h1>Payment Successful ✅</h1>
+      <p id="msg" style="color:var(--muted)">Thanks — your order was processed.</p>
+      <a href="/" class="cta" style="margin-top:12px;display:inline-block">Back to shop</a>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('orderId') || params.get('session_id') || params.get('reference');
+    if(id) document.getElementById('msg').textContent = 'Order/Session: ' + id;
+  </script>
+</body>
+</html>
